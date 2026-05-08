@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments :: head"></head>
+
+<body class="bg-gray-100">
+    <div class="flex items-center justify-center min-h-screen">
+        <div class="bg-white rounded-lg shadow-lg p-8 w-full max-w-md">
+            <h1 class="text-3xl font-bold text-center text-blue-600 mb-8">Agon</h1>
+            <div th:replace="fragments :: flash"></div>
+
+            <form th:action="@{/login}" th:object="${playerDto}" method="post" class="space-y-6">
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-700">Seu Nome</label>
+                    <input type="text" id="name" th:field="*{name}"
+                           class="mt-2 w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                           placeholder="Digite seu nome">
+                    <div th:if="${#fields.hasErrors('name')}" class="text-red-500 text-sm mt-2">
+                        <span th:errors="*{name}"></span>
+                    </div>
+                </div>
+
+                <button type="submit"
+                        class="w-full bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white font-bold py-3 px-4 rounded-lg transition duration-200 shadow-md">
+                    Entrar
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

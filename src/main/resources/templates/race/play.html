@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments :: head"></head>
+
+<body class="bg-gray-100">
+    <nav th:replace="fragments :: navbar"></nav>
+
+    <div class="max-w-3xl mx-auto px-4 py-12">
+        <div class="bg-white rounded-lg shadow-lg p-8">
+            <div class="mb-6">
+                <h1 class="text-3xl font-bold text-gray-800" th:text="${race.title}"></h1>
+                <p class="text-gray-600 mt-2">Questão <span th:text="${questionIndex}"></span> de <span th:text="${totalQuestions}"></span></p>
+                <div class="w-full bg-gray-200 rounded-full h-2 mt-4">
+                    <div class="bg-blue-600 h-2 rounded-full transition-all duration-300"
+                         th:style="'width: ' + ((${questionIndex} / ${totalQuestions}) * 100) + '%'"></div>
+                </div>
+
+                <div th:if="${totalTimeSeconds > 0}" class="mt-4">
+                    <div class="flex items-center justify-between text-sm text-gray-600">
+                        <span>Tempo restante</span>
+                        <span id="remainingTime"></span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2 mt-2">
+                        <div id="timerBar" class="bg-red-500 h-2 rounded-full transition-all duration-300"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6" th:text="${question.statement}"></h2>
+
+                <form th:action="@{/race/{id}/play(id=${race.id})}" method="post" class="space-y-4">
+                    <div th:each="option,iterStat : ${question.options}" class="flex items-start">
+                        <input type="radio" 
+                               th:id="'option' + ${iterStat.index}"
+                               name="answer" 
+                               th:value="${iterStat.index}"
+                               class="mt-1 w-4 h-4 text-blue-600 focus:ring-blue-500 cursor-pointer"
+                               required>
+                        <label th:for="'option' + ${iterStat.index}" 
+                               class="ml-4 text-lg text-gray-700 cursor-pointer hover:bg-gray-100 p-3 rounded-lg w-full transition duration-200"
+                               th:text="${option}"></label>
+                    </div>
+
+                    <button type="submit"
+                            class="mt-8 w-full bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white font-bold py-3 px-4 rounded-lg transition duration-200">
+                        Responder
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script th:if="${totalTimeSeconds > 0}" th:inline="javascript">
+        const totalSeconds = /*[[${totalTimeSeconds}]]*/ 0;
+        let remainingSeconds = /*[[${remainingSeconds}]]*/ 0;
+        const raceId = /*[[${race.id}]]*/ 0;
+
+        const timeEl = document.getElementById('remainingTime');
+        const barEl = document.getElementById('timerBar');
+
+        const formatTime = (value) => {
+            const minutes = Math.floor(value / 60);
+            const seconds = value % 60;
+            return minutes + ':' + String(seconds).padStart(2, '0');
+        };
+
+        const updateTimer = () => {
+            if (!timeEl || !barEl) {
+                return;
+            }
+
+            const safeRemaining = Math.max(0, remainingSeconds);
+            timeEl.textContent = formatTime(safeRemaining);
+            const percent = totalSeconds > 0 ? (safeRemaining / totalSeconds) * 100 : 0;
+            barEl.style.width = percent + '%';
+
+            if (remainingSeconds <= 0) {
+                window.location.href = '/race/' + raceId + '/play';
+                return;
+            }
+
+            remainingSeconds -= 1;
+        };
+
+        updateTimer();
+        setInterval(updateTimer, 1000);
+    </script>
+</body>
+
+</html>

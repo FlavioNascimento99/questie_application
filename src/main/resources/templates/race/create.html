@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments :: head"></head>
+
+<body class="bg-gray-100">
+    <nav th:replace="fragments :: navbar"></nav>
+
+    <div class="max-w-2xl mx-auto px-4 py-12">
+        <div class="bg-white rounded-lg shadow-lg p-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-8">Criar Nova Corrida</h1>
+
+            <form th:action="@{/race/create}" th:object="${raceDto}" method="post" class="space-y-6">
+
+                <div>
+                    <label for="title" class="block text-sm font-medium text-gray-700">Título</label>
+                    <input type="text" id="title" th:field="*{title}"
+                           class="mt-2 w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                           placeholder="Digite o título da corrida">
+                    <div th:if="${#fields.hasErrors('title')}" class="text-red-500 text-sm mt-2">
+                        <span th:errors="*{title}"></span>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="description" class="block text-sm font-medium text-gray-700">Descrição</label>
+                    <textarea id="description" th:field="*{description}"
+                              rows="4"
+                              class="mt-2 w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                              placeholder="Digite a descrição da corrida"></textarea>
+                    <div th:if="${#fields.hasErrors('description')}" class="text-red-500 text-sm mt-2">
+                        <span th:errors="*{description}"></span>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="timeSeconds" class="block text-sm font-medium text-gray-700">Tempo limite (segundos)</label>
+                    <input type="number" id="timeSeconds" th:field="*{timeSeconds}" min="0" step="1"
+                           class="mt-2 w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                           placeholder="0 para sem limite">
+                    <div th:if="${#fields.hasErrors('timeSeconds')}" class="text-red-500 text-sm mt-2">
+                        <span th:errors="*{timeSeconds}"></span>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="categoryId" class="block text-sm font-medium text-gray-700">Categoria</label>
+                    <select id="categoryId" th:field="*{categoryId}"
+                            class="mt-2 w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">Selecione uma categoria</option>
+                        <option th:each="category : ${categories}"
+                                th:value="${category.id}"
+                                th:text="${category.name}"></option>
+                    </select>
+                    <div th:if="${#fields.hasErrors('categoryId')}" class="text-red-500 text-sm mt-2">
+                        <span th:errors="*{categoryId}"></span>
+                    </div>
+                    <p th:if="${categories.isEmpty()}" class="text-amber-600 text-sm mt-2">
+                        Crie uma categoria antes de salvar a corrida.
+                    </p>
+                </div>
+
+                <div class="flex gap-4">
+                    <button type="submit"
+                            class="flex-1 bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white font-bold py-3 px-4 rounded-lg transition duration-200">
+                        Salvar Corrida
+                    </button>
+                    <a href="/" class="flex-1 bg-gray-400 hover:bg-gray-500 text-white font-bold py-3 px-4 rounded-lg text-center transition duration-200">
+                        Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

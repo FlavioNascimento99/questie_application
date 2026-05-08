@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments :: head"></head>
+
+<body class="bg-gray-100">
+    <nav th:replace="fragments :: navbar"></nav>
+
+    <div class="max-w-2xl mx-auto px-4 pt-6">
+        <div th:replace="fragments :: flash"></div>
+    </div>
+
+    <div class="max-w-2xl mx-auto px-4 py-12">
+        <div class="bg-white rounded-lg shadow-lg p-8">
+            <h1 class="text-3xl font-bold text-gray-800 mb-2">Adicionar Questão</h1>
+            <p class="text-gray-600 mb-8">Corrida: <span th:text="${race.title}" class="font-bold"></span></p>
+
+            <form th:action="@{/race/{id}/questions/create(id=${race.id})}" th:object="${questionDto}" method="post" class="space-y-6">
+
+                <div>
+                    <label for="statement" class="block text-sm font-medium text-gray-700">Enunciado</label>
+                    <textarea id="statement" th:field="*{statement}"
+                              rows="4"
+                              class="mt-2 w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                              placeholder="Digite o enunciado da questão"></textarea>
+                    <div th:if="${#fields.hasErrors('statement')}" class="text-red-500 text-sm mt-2">
+                        <span th:errors="*{statement}"></span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label for="option1" class="block text-sm font-medium text-gray-700">Opção 1</label>
+                        <input type="text" id="option1" th:field="*{option1}"
+                               class="mt-2 w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                               placeholder="Primeira opção">
+                        <div th:if="${#fields.hasErrors('option1')}" class="text-red-500 text-sm mt-2">
+                            <span th:errors="*{option1}"></span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="option2" class="block text-sm font-medium text-gray-700">Opção 2</label>
+                        <input type="text" id="option2" th:field="*{option2}"
+                               class="mt-2 w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                               placeholder="Segunda opção">
+                        <div th:if="${#fields.hasErrors('option2')}" class="text-red-500 text-sm mt-2">
+                            <span th:errors="*{option2}"></span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="option3" class="block text-sm font-medium text-gray-700">Opção 3</label>
+                        <input type="text" id="option3" th:field="*{option3}"
+                               class="mt-2 w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                               placeholder="Terceira opção">
+                        <div th:if="${#fields.hasErrors('option3')}" class="text-red-500 text-sm mt-2">
+                            <span th:errors="*{option3}"></span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="option4" class="block text-sm font-medium text-gray-700">Opção 4</label>
+                        <input type="text" id="option4" th:field="*{option4}"
+                               class="mt-2 w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                               placeholder="Quarta opção">
+                        <div th:if="${#fields.hasErrors('option4')}" class="text-red-500 text-sm mt-2">
+                            <span th:errors="*{option4}"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="answer" class="block text-sm font-medium text-gray-700">Resposta Correta</label>
+                    <select id="answer" th:field="*{answer}"
+                            class="mt-2 w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">-- Selecione a resposta correta --</option>
+                        <option value="0">Opção 1</option>
+                        <option value="1">Opção 2</option>
+                        <option value="2">Opção 3</option>
+                        <option value="3">Opção 4</option>
+                    </select>
+                    <div th:if="${#fields.hasErrors('answer')}" class="text-red-500 text-sm mt-2">
+                        <span th:errors="*{answer}"></span>
+                    </div>
+                </div>
+
+                <div class="flex gap-4">
+                    <button type="submit"
+                            class="flex-1 bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white font-bold py-3 px-4 rounded-lg transition duration-200">
+                        Salvar Questão
+                    </button>
+                    <a href="/" class="flex-1 bg-gray-400 hover:bg-gray-500 text-white font-bold py-3 px-4 rounded-lg text-center transition duration-200">
+                        Cancelar
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

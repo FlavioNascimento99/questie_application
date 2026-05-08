@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agon - Corridas de Perguntas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<nav th:fragment="navbar" class="bg-gradient-to-r from-blue-600 to-blue-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+            <div class="flex-shrink-0">
+                <a href="/" class="text-white font-bold text-2xl">Agon</a>
+            </div>
+
+            <div class="hidden md:block">
+                <div class="ml-10 flex items-baseline space-x-4">
+                    <a th:if="${playerLogged}" href="/result/ranking"
+                       class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition duration-200">
+                        Ranking
+                    </a>
+                    <a th:if="${playerLogged}" href="/result/history"
+                       class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition duration-200">
+                        Minhas Corridas
+                    </a>
+                    <a th:if="${playerLogged?.admin}" href="/categories"
+                       class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition duration-200">
+                        Categorias
+                    </a>
+                    <a th:if="${playerLogged?.admin}" href="/admin"
+                       class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition duration-200">
+                        Admin
+                    </a>
+                    <a th:if="${playerLogged?.admin}" href="/race/create"
+                       class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition duration-200">
+                        Criar Corrida
+                    </a>
+                </div>
+            </div>
+
+            <div class="hidden md:block">
+                <div class="ml-4 flex items-center md:ml-6 space-x-4">
+                    <span th:if="${playerLogged}" class="text-white text-sm font-medium">
+                        Olá, <span th:text="${playerLogged.name}"></span>!
+                    </span>
+                    <a th:if="${playerLogged}" href="/login/logout"
+                       class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition duration-200">
+                        Sair
+                    </a>
+                    <a th:if="!${playerLogged}" href="/login"
+                       class="text-white hover:bg-blue-700 px-3 py-2 rounded-md text-sm font-medium transition duration-200">
+                        Entrar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div th:fragment="flash" class="w-full">
+    <div th:if="${successMessage}" class="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-green-800">
+        <span th:text="${successMessage}"></span>
+    </div>
+    <div th:if="${errorMessage}" class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-red-800">
+        <span th:text="${errorMessage}"></span>
+    </div>
+</div>
+
+</html>
